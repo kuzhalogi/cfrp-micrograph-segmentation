@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+# Model weights / checkpoints (large)
+*.pth
+*.h5
+
+# Training outputs (figures are committed under assets/ instead)
+runs/
+temp/
+
+# Dataset (large; not distributed — see README for how to regenerate patches)
+inputs/
+targets/
+patches/
+
+# Project docs / kickoff materials (large binaries)
+infos/
+
+# Editor
+.vscode/
+.DS_Store
