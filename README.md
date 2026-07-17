@@ -122,7 +122,7 @@ runs/<name>/               checkpoints, metrics.csv, curves.png, predictions.png
 ## Setup
 
 ```bash
-conda create -n cfpds python=3.11 -y && conda activate cfpds
+conda create -n cfrp-seg python=3.11 -y && conda activate cfrp-seg
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
 pip install -r requirements.txt
 ```
