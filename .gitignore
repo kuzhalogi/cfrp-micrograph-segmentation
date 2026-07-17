@@ -8,14 +8,26 @@ __pycache__/
 *.pth
 *.h5
 
-# Training outputs (figures are committed under assets/ instead)
+# Training outputs
 runs/
 temp/
 
-# Dataset (large; not distributed — see README for how to regenerate patches)
+# Figures / images — NOT distributed (may contain restricted dataset imagery)
+assets/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tif
+*.tiff
+
+# Dataset (restricted; not distributed — see README "Data" section)
 inputs/
 targets/
 patches/
+*.npy
+*.npz
 
 # Project docs / kickoff materials (large binaries)
 infos/

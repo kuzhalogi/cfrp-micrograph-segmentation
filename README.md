@@ -7,9 +7,18 @@ and evaluated on a **completely unseen third micrograph** a genuine
 generalization test.
 
 
-### Whole-micrograph segmentation (held-out `train_img_3`: input · ground truth · prediction)
+## Data
 
-![full image reconstruction](assets/full_image_reconstruction.png)
+**The micrograph images and dataset are not included in this repository.** The
+CFRP micrographs and their annotations are covered by restricted academic/course
+terms and are not redistributed here. This repository contains only the code
+(model, training, evaluation, and reconstruction pipeline).
+
+To run the pipeline you must supply your own micrographs and label maps and place
+them under `inputs/`, `targets/`, and `patches/` (all git-ignored) following the
+layout referenced in the Usage section. If you have legitimate access to the
+original dataset, obtain it directly from its owner/course; it will not be
+provided through this repo.
 
 ## Results (held-out test image `train_img_3`, never seen during training)
 
@@ -37,13 +46,9 @@ Stitching the per-tile predictions back into the **whole micrograph** gives
 mIoU **0.785** / pixel accuracy **0.928** matching the per-patch numbers, which
 confirms there are no tiling artifacts.
 
-### Sample predictions (input | ground truth | prediction)
-
-![predictions](assets/predictions.png)
-
-### Training curves
-
-![curves](assets/curves.png)
+> Qualitative figures (whole-micrograph reconstruction, sample predictions, and
+> training curves) are generated locally under `runs/<name>/` when you train, but
+> are not committed here because they contain restricted dataset imagery.
 
 ## Approach
 
