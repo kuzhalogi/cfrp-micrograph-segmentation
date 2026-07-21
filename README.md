@@ -3,7 +3,7 @@
 Pixel-wise semantic segmentation of carbon-fiber-reinforced-polymer (CFRP)
 cross-section micrographs into four material phases. A U-Net with an
 ImageNet-pretrained **ResNet-34** encoder is trained on two annotated micrographs
-and evaluated on a **completely unseen third micrograph** — a genuine
+and evaluated on a **completely unseen third micrograph** - a genuine
 generalization test.
 
 > Reimplemented from a TensorFlow reference into PyTorch.
@@ -11,14 +11,14 @@ generalization test.
 ## Highlights
 
 - **0.78 mean IoU / 0.93 pixel accuracy** on a micrograph never seen during training.
-- **Rare-class focus** — the "Other" phase (voids/defects) is only ~0.9% of pixels
+- **Rare-class focus** - the "Other" phase (voids/defects) is only ~0.9% of pixels
   yet appears in ~90% of patches; a class-weighted CE + Focal-Tversky loss reaches
   **0.59 IoU** on it.
 - **Transfer learning on a tiny dataset** (2 source images / 549 patches) via an
   ImageNet-pretrained ResNet-34 encoder.
-- **Whole-micrograph reconstruction** — per-tile predictions stitched back into the
+- **Whole-micrograph reconstruction** - per-tile predictions stitched back into the
   full image with **no tiling artifacts** (mIoU 0.785).
-- **Tested metrics** — confusion-matrix IoU / pixel-accuracy unit-tested against
+- **Tested metrics** - confusion-matrix IoU / pixel-accuracy unit-tested against
   hand-computed cases.
 
 ## Pipeline
@@ -58,10 +58,10 @@ provided through this repo.
 | **Other** (voids/defects) | **0.585** | 0.680 | **0.9%** |
 
 The "Other" class covers only ~0.9% of pixels yet appears as thin slivers in
-~90% of patches — a hard, heavily-imbalanced target. Reaching **0.59 IoU** on an
+~90% of patches - a hard, heavily-imbalanced target. Reaching **0.59 IoU** on an
 unseen image is the main result. A 3-seed loss ablation (only the loss changed)
-showed the Focal-Tversky term adds just +0.010 IoU on "Other" with a ±0.010 spread —
-within noise on the very class it targets — so the rare-class result is driven mainly
+showed the Focal-Tversky term adds just +0.010 IoU on "Other" with a ±0.010 spread -
+within noise on the very class it targets - so the rare-class result is driven mainly
 by the pretrained encoder and class weighting, not the Tversky loss.
 
 Stitching the per-tile predictions back into the **whole micrograph** gives
@@ -77,7 +77,7 @@ confirms there are no tiling artifacts.
 
 **Architecture.** U-Net decoder on an ImageNet-pretrained ResNet-34 encoder
 (`segmentation-models-pytorch`), 24.4M params. Transfer learning is used because
-the dataset is tiny (2 source images / 549 patches) — a pretrained encoder
+the dataset is tiny (2 source images / 549 patches) - a pretrained encoder
 converges far faster and generalizes better than training from scratch. Inputs
 are normalized with ImageNet statistics so the encoder sees its native
 distribution. I/O is `[B,3,512,512] → [B,4,512,512]` logits.
@@ -99,7 +99,7 @@ per-batch), which correctly handles classes absent from a given batch. See
 set, so reported numbers reflect generalization to an unseen micrograph.
 
 ### Class index mapping
-Labels are single-channel index maps `0–3` (determined by inspecting the data;
+Labels are single-channel index maps `0-3` (determined by inspecting the data;
 note `1`/`2` differ from the brief's listed order):
 
 `0 = 0° Fiber · 1 = Resin · 2 = 90° Fiber · 3 = Other`
