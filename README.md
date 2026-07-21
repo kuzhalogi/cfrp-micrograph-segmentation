@@ -6,8 +6,6 @@ ImageNet-pretrained **ResNet-34** encoder is trained on two annotated micrograph
 and evaluated on a **completely unseen third micrograph** - a genuine
 generalization test.
 
-> Reimplemented from a TensorFlow reference into PyTorch.
-
 ## Highlights
 
 - **0.78 mean IoU / 0.93 pixel accuracy** on a micrograph never seen during training.
